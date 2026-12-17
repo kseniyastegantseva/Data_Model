@@ -54,11 +54,12 @@ for p in D.paragraphs:
 # show original PDF sheets in appendix, one image per page
 D.add_heading('ПРИЛОЖЕНИЕ Б',level=1)
 p=D.add_paragraph('ФУНКЦИОНАЛЬНАЯ МОДЕЛЬ И МОДЕЛЬ АРХИТЕКТУРЫ');p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.first_line_indent=Cm(0);p.runs[0].bold=True
-items=[('scheme_idef_1.png','Контекстная диаграмма A–0 и основные функции A0'),('scheme_idef_2.png','Декомпозиции функций A1 и A2'),('scheme_idef_3.png','Декомпозиции функций A22 и A222'),('scheme_idef_4.png','Декомпозиции функций A3 и A32'),('scheme_c4_1.png','Контекст системы в модели C4'),('scheme_c4_2.png','Контейнеры системы в модели C4'),('scheme_c4_3.png','Компоненты системы в модели C4')]
+schemes = Path(__file__).resolve().parents[1] / 'Схемы'
+items=[('IDEF0/scheme_idef_1.png','Контекстная диаграмма A–0 и основные функции A0'),('IDEF0/scheme_idef_2.png','Декомпозиции функций A1 и A2'),('IDEF0/scheme_idef_3.png','Декомпозиции функций A22 и A222'),('IDEF0/scheme_idef_4.png','Декомпозиции функций A3 и A32'),('C4/scheme_c4_1.png','Контекст системы в модели C4'),('C4/scheme_c4_2.png','Контейнеры системы в модели C4'),('C4/scheme_c4_3.png','Компоненты системы в модели C4')]
 for i,(file,cap) in enumerate(items,1):
  if i>1:D.add_page_break()
  p=D.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.keep_with_next=True
- p.add_run().add_picture(file,height=Cm(19.2) if i<=4 else None,width=None if i<=4 else Cm(16.5))
+ p.add_run().add_picture(str(schemes / file),height=Cm(19.2) if i<=4 else None,width=None if i<=4 else Cm(16.5))
  p=D.add_paragraph(f'Рисунок Б.{i} – {cap}');p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.line_spacing=1
 # Remove outdated claim that diagrams still have to be inserted.
 for p in D.paragraphs:
